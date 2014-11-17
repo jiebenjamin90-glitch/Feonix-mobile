@@ -14,11 +14,9 @@ public final class MaskTypeConverter extends StyleConverterImpl<String , Rippler
     private static class Holder {
         static final MaskTypeConverter INSTANCE = new MaskTypeConverter();
     }
-
     public static StyleConverter<String, RipplerMask> getInstance() {
         return Holder.INSTANCE;
     }
-
     private MaskTypeConverter() {
         super();
     }
