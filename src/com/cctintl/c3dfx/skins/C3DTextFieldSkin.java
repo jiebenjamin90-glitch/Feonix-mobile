@@ -16,6 +16,7 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.StrokeType;
 import javafx.util.Duration;
@@ -44,7 +45,10 @@ public class C3DTextFieldSkin extends TextFieldSkin{
 		super(field);
 		
 		// initial styles
-		field.setStyle("-fx-background-color: transparent ;-fx-font-weight: BOLD;-fx-prompt-text-fill: #808080;-fx-alignment: top-left ;");
+//		field.setStyle("-fx-background-color: transparent ;-fx-font-weight: BOLD;-fx-prompt-text-fill: #808080;-fx-alignment: top-left ;");
+		field.setBackground(new Background(new BackgroundFill(Color.TRANSPARENT, null, null)));
+		field.setAlignment(Pos.TOP_LEFT);
+		
 		
 		effectsPane.getChildren().add(line);
 		effectsPane.getChildren().add(focusedLine);
@@ -100,7 +104,6 @@ public class C3DTextFieldSkin extends TextFieldSkin{
 	protected void layoutChildren(final double x, final double y, final double w, final double h) {
 		super.layoutChildren(x, y, w, h);
 		if(invalid){
-			
 			startX = getSkinnable().getBoundsInLocal().getMinX();
 			endX = getSkinnable().getBoundsInLocal().getMaxX();
 			endX -= endX/20;
@@ -108,7 +111,7 @@ public class C3DTextFieldSkin extends TextFieldSkin{
 			line.setEndX(endX);
 			line.setStartY(getSkinnable().getBoundsInLocal().getMaxY() );
 			line.setEndY(getSkinnable().getBoundsInLocal().getMaxY() );
-			line.setStroke(((C3DTextField)getSkinnable()).getUnFocusColor());
+			line.strokeProperty().bind(((C3DTextField)getSkinnable()).unFocusColorProperty());			
 			line.setStrokeWidth(1);
 			line.setStrokeType(StrokeType.CENTERED);
 			if(getSkinnable().isDisabled()) line.getStrokeDashArray().addAll(2d);
@@ -118,7 +121,7 @@ public class C3DTextFieldSkin extends TextFieldSkin{
 			focusedLine.setEndX(mid);
 			focusedLine.setStartY(getSkinnable().getBoundsInLocal().getMaxY() );
 			focusedLine.setEndY(getSkinnable().getBoundsInLocal().getMaxY() );
-			focusedLine.setStroke(((C3DTextField)getSkinnable()).getFocusColor());
+			focusedLine.strokeProperty().bind(((C3DTextField)getSkinnable()).focusColorProperty());
 			focusedLine.setStrokeWidth(2);
 			focusedLine.setStrokeType(StrokeType.CENTERED);
 			focusedLine.setVisible(false);
@@ -130,11 +133,12 @@ public class C3DTextFieldSkin extends TextFieldSkin{
 			
 			this.getChildren().remove(effectsPane);
 			this.getChildren().add(effectsPane);
+		
+			layoutInArea(effectsPane, x, y, w, h, -1, HPos.CENTER, VPos.BOTTOM);
 			
 			invalid = false;
 		}		
 		
-		layoutInArea(effectsPane, x, y, w, h, -1, HPos.CENTER, VPos.BOTTOM);
 	}
 
 	private void focus(){
