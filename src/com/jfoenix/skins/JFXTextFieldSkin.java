@@ -142,6 +142,7 @@ public class JFXTextFieldSkin extends TextFieldSkin{
 		HBox.setHgrow(errorLabelContainer, Priority.ALWAYS);
 		errorIcon.setTranslateY(3);		
 		errorContainer.setSpacing(10);
+		//TODO: need to bind this value to textfield height
 		errorContainer.setTranslateY(25);
 		errorContainer.setVisible(false);		
 		errorContainer.setOpacity(0);
@@ -155,7 +156,6 @@ public class JFXTextFieldSkin extends TextFieldSkin{
 			if(errorShowen){
 				if(oldErrorLabelHeight == -1)
 					oldErrorLabelHeight = errorLabelInitHeight = oldVal.doubleValue();
-
 				heightChanged = true;
 				double newHeight = this.getSkinnable().getHeight() - oldErrorLabelHeight +  newVal.doubleValue();
 				// show the error
