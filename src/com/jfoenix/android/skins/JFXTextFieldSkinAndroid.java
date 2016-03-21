@@ -19,6 +19,7 @@
 package com.jfoenix.android.skins;
 
 import com.jfoenix.controls.JFXTextField;
+import com.jfoenix.skins.JFXTextFieldSkin;
 import com.jfoenix.transitions.CachedTransition;
 import com.jfoenix.validation.base.ValidatorBase;
 import com.sun.javafx.scene.control.skin.TextFieldSkinAndroid;
@@ -59,14 +60,13 @@ import javafx.util.Duration;
  * The JFXTextFieldSkinAndroid implements material design text field for android
  * when porting JFoenix to android using JavaFXPorts 
  * <p>
- * <b>Note:</b> the implementation is a copy of the original {@link com.jfoenix.controls.JFXTextArea JFXTextArea} 
- * however it extends the JavaFXPorts text area android skin.
+ * <b>Note:</b> the implementation is a copy of the original {@link JFXTextFieldSkin} 
+ * however it extends the JavaFXPorts text field android skin.
  *
  * @author  Shadi Shaheen
  * @version 1.0
  * @since   2016-03-09
  */
-
 public class JFXTextFieldSkinAndroid extends TextFieldSkinAndroid{
 
 	private AnchorPane cursorPane = new AnchorPane();
