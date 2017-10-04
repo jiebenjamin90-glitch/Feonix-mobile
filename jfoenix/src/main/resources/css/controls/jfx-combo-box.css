@@ -40,3 +40,9 @@
     -jfx-focus-color: #D34336;
     -jfx-unfocus-color: #D34336;
 }
+
+.jfx-combo-box > .arrow-button,
+.jfx-combo-box:editable > .arrow-button,
+.jfx-combo-box:editable:focused > .arrow-button{
+    -fx-background-color: TRANSPARENT;
+}
